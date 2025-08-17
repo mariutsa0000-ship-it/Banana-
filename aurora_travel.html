@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Aurora Travel — Турагентство</title>
+  <meta name="description" content="Aurora Travel — туры, перелёты и отдых. Онлайн-калькулятор стоимости тура, заявки и быстрый подбор." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg: #0b1020; --bg-soft:#121938; --card:#161f3f; --text:#e6eaf6; --muted:#aab3d0; --brand:#5eead4; --brand-2:#60a5fa; --accent:#fde047;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;height:100%;}
+    body{font-family:Inter,system-ui,Segoe UI,Roboto,Arial,sans-serif;color:var(--text);background:radial-gradient(1200px 600px at 80% -10%, #1b2355 0%, transparent 60%),linear-gradient(180deg,#0b1020, #0e1430 50%, #0b1020 100%);}
+    a{color:inherit;text-decoration:none}
+    .container{max-width:1180px;margin:0 auto;padding:0 20px}
+    header{position:sticky;top:0;backdrop-filter:saturate(140%) blur(10px);background:rgba(11,16,32,.6);border-bottom:1px solid rgba(255,255,255,.06);z-index:20}
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+    .logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.2px}
+    .logo-mark{width:34px;height:34px;display:grid;place-items:center;border-radius:10px;background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#06131a;font-weight:900}
+    .nav a{opacity:.9;margin-left:18px}
+    .cta{display:inline-flex;align-items:center;gap:10px;padding:10px 16px;border-radius:14px;background:linear-gradient(135deg,var(--brand),var(--brand-2));color:#04131a;font-weight:700}
+    .hero{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;align-items:center;padding:40px 0 24px}
+    @media (max-width: 900px){.hero{grid-template-columns:1fr;}}
+    .h1{font-size:clamp(28px,5vw,44px);line-height:1.1;margin:10px 0 10px;font-weight:800}
+    .lead{font-size:clamp(14px,2.2vw,18px);color:var(--muted);margin-bottom:18px}
+    .hero-card{background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.08);padding:18px;border-radius:18px;box-shadow:0 8px 40px rgba(0,0,0,.35)}
+    .grid{display:grid;gap:16px}
+    .grid-3{grid-template-columns:repeat(3,1fr)}
+    .grid-2{grid-template-columns:repeat(2,1fr)}
+    @media (max-width: 900px){.grid-3,.grid-2{grid-template-columns:1fr}}
+    .card{background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.08);padding:16px;border-radius:18px}
+    label{font-size:13px;color:var(--muted)}
+    input,select,button,textarea{width:100%;padding:12px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:#0e1530;color:var(--text);font:inherit}
+    input:focus,select:focus,textarea:focus{outline:2px solid rgba(94,234,212,.4);border-color:transparent}
+    button{cursor:pointer}
+    .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    @media (max-width:700px){.row{grid-template-columns:1fr}}
+    .muted{color:var(--muted)}
+    .pill{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border:1px solid rgba(255,255,255,.12);border-radius:999px;background:#0c1430;font-size:12px}
+    .price{font-size:28px;font-weight:800}
+    .tours{padding:10px 0 40px}
+    .tour-card{display:flex;flex-direction:column;gap:10px}
+    .tour-img{border-radius:14px;height:170px;object-fit:cover;width:100%;border:1px solid rgba(255,255,255,.1)}
+    footer{padding:24px 0;border-top:1px solid rgba(255,255,255,.08);color:var(--muted)}
+    .badge{font-size:12px;padding:6px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.15)}
+    .note{font-size:12px;color:var(--muted);margin-top:6px}
+  </style>
+</head>
+<body>
+<header>
+  <div class="container nav">
+    <div class="logo"><span class="logo-mark">✈️</span> Aurora Travel</div>
+    <nav>
+      <a href="#calc">Калькулятор</a>
+      <a href="#tours">Горящие</a>
+      <a href="#contact">Контакты</a>
+      <a class="cta" href="#request">Оставить заявку</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <section class="hero">
+    <div>
+      <div class="pill">Официальный партнёр ТО • Молдова</div>
+      <h1 class="h1">Найдём лучший тур по бюджету — быстро и прозрачно</h1>
+      <p class="lead">Подбор отдыха, перелёты, страховка и визовая поддержка. Попробуйте наш калькулятор стоимости — всё честно и без скрытых платежей.</p>
+      <a class="cta" href="#calc">Рассчитать стоимость</a>
+      <div class="note">Демонстрационный сайт. Данные для примера — измените под себя.</div>
+    </div>
+    <div class="hero-card">
+      <img src="https://images.unsplash.com/photo-1542051841857-5f90071e7989?q=80&w=1400&auto=format&fit=crop" alt="Пляж" style="width:100%;height:280px;object-fit:cover;border-radius:14px;border:1px solid rgba(255,255,255,.08)">
+    </div>
+  </section>
+
+  <section id="calc" class="grid grid-2" style="margin-top:20px">
+    <div class="card">
+      <h2 style="margin:0 0 8px 0">Калькулятор тура</h2>
+      <p class="muted" style="margin-top:0">Укажите параметры — мы посчитаем ориентировочную стоимость.</p>
+      <div class="row">
+        <div>
+          <label>Направление</label>
+          <select id="destination">
+            <option value="TR">Турция</option>
+            <option value="GR">Греция</option>
+            <option value="EG">Египет</option>
+            <option value="ES">Испания</option>
+            <option value="AE">ОАЭ</option>
+          </select>
+        </div>
+        <div>
+          <label>Ночей</label>
+          <input id="nights" type="number" min="1" value="7">
+        </div>
+      </div>
+      <div class="row">
+        <div>
+          <label>Взрослые</label>
+          <input id="adults" type="number" min="1" value="2">
+        </div>
+        <div>
+          <label>Дети</label>
+          <input id="children" type="number" min="0" value="0">
+        </div>
+      </div>
+      <div class="row">
+        <div>
+          <label>Класс отеля</label>
+          <select id="hotel">
+            <option value="3">3★</option>
+            <option value="4" selected>4★</option>
+            <option value="5">5★</option>
+          </select>
+        </div>
+        <div>
+          <label>Тип питания</label>
+          <select id="board">
+            <option value="BB">Завтрак</option>
+            <option value="HB">Завтрак+ужин</option>
+            <option value="AI" selected>Всё включено</option>
+          </select>
+        </div>
+      </div>
+      <div class="row">
+        <div><label><input id="transfer" type="checkbox" checked> Трансфер</label></div>
+        <div><label><input id="insurance" type="checkbox" checked> Страховка</label></div>
+      </div>
+      <div class="row">
+        <div>
+          <label>Промокод</label>
+          <input id="promo" placeholder="например, SUMMER5">
+        </div>
+        <div style="display:flex;align-items:flex-end">
+          <button id="calcBtn" style="width:100%">Посчитать</button>
+        </div>
+      </div>
+      <div style="margin-top:12px">
+        <div class="price" id="price">—</div>
+        <div class="muted" id="priceNote"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin:0 0 8px 0">Как считаем</h3>
+      <ul style="margin:0 0 10px 18px;line-height:1.6">
+        <li>Базовая цена зависит от направления и сезона.</li>
+        <li>Ночей × тариф за ночь на человека.</li>
+        <li>Класс отеля и питание — коэффициенты.</li>
+        <li>Трансфер и страховка — фиксированные доплаты.</li>
+        <li>Промокод снижает цену на 5–10%.</li>
+      </ul>
+      <div class="badge">Примерная смета — не оферта</div>
+      <p class="note">Напишите нам — подберём реальные варианты и отправим ссылки на отели.</p>
+    </div>
+  </section>
+
+  <section id="tours" class="tours">
+    <h2>Горящие предложения</h2>
+    <div class="grid grid-3">
+      <div class="card tour-card">
+        <img class="tour-img" src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?q=80&w=1400&auto=format&fit=crop" alt="Анталья">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <strong>Анталья, 7 ночей</strong>
+          <span class="badge">от 399€</span>
+        </div>
+        <span class="muted">Вылет из Кишинёва • Всё включено</span>
+        <button onclick="scrollToRequest()">Забронировать</button>
+      </div>
+      <div class="card tour-card">
+        <img class="tour-img" src="https://images.unsplash.com/photo-1516483638261-f4dbaf036963?q=80&w=1400&auto=format&fit=crop" alt="Крит">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <strong>Крит, 10 ночей</strong>
+          <span class="badge">от 649€</span>
+        </div>
+        <span class="muted">4★, завтраки • Семейный отдых</span>
+        <button onclick="scrollToRequest()">Забронировать</button>
+      </div>
+      <div class="card tour-card">
+        <img class="tour-img" src="https://images.unsplash.com/photo-1506499198854-938fbf0a0a5a?q=80&w=1400&auto=format&fit=crop" alt="Дубай">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <strong>Дубай, 5 ночей</strong>
+          <span class="badge">от 559€</span>
+        </div>
+        <span class="muted">5★, завтраки • Шопинг-тур</span>
+        <button onclick="scrollToRequest()">Забронировать</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="request" class="grid grid-2">
+    <div class="card">
+      <h2 style="margin:0 0 8px 0">Оставить заявку</h2>
+      <p class="muted" style="margin-top:0">Мы перезвоним и подберём 3–5 вариантов под ваш бюджет.</p>
+      <div class="row">
+        <div>
+          <label>Ваше имя</label>
+          <input id="name" placeholder="Марина">
+        </div>
+        <div>
+          <label>Телефон/WhatsApp</label>
+          <input id="phone" placeholder="+373 xx xxx xxx">
+        </div>
+      </div>
+      <div class="row">
+        <div>
+          <label>Город вылета</label>
+          <input id="from" placeholder="Кишинёв / Яссы / Бухарест">
+        </div>
+        <div>
+          <label>Бюджет (€)</label>
+          <input id="budget" type="number" min="1" placeholder="800">
+        </div>
+      </div>
+      <label>Комментарий</label>
+      <textarea id="comment" rows="4" placeholder="Даты, отели, пожелания..."></textarea>
+      <div class="row">
+        <button id="sendBtn">Отправить</button>
+        <a class="cta" style="display:grid;place-items:center;text-align:center" href="https://wa.me/37300000000" target="_blank" rel="noopener">Написать в WhatsApp</a>
+      </div>
+      <div id="sendStatus" class="note"></div>
+    </div>
+    <div class="card" id="contact">
+      <h3>Контакты</h3>
+      <p style="margin:8px 0">Aurora Travel, Молдова</p>
+      <p class="muted" style="margin:6px 0">г. Рыбница • Работаем онлайн</p>
+      <p class="muted" style="margin:6px 0">Тел.: +373 000 00 000</p>
+      <p class="muted" style="margin:6px 0">Email: hello@auroratravel.md</p>
+      <div class="badge">График: Пн–Сб 09:00–19:00</div>
+      <p class="note">Замените контакты на свои перед публикацией.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+    <div class="muted">© 2025 Aurora Travel. Все права защищены.</div>
+    <div class="muted">Политика конфиденциальности • Публичная оферта</div>
+  </div>
+</footer>
+
+<script>
+  const basePerNight = {
+    TR: 45, // Турция
+    GR: 55, // Греция
+    EG: 42, // Египет
+    ES: 70, // Испания
+    AE: 85  // ОАЭ
+  };
+  const hotelFactor = { 3: 1.0, 4: 1.25, 5: 1.6 };
+  const boardFactor = { BB: 1.0, HB: 1.15, AI: 1.35 };
+
+  function formatEUR(x){
+    return new Intl.NumberFormat('ru-RU', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(x);
+  }
+
+  function calcPrice(){
+    const dest = document.getElementById('destination').value;
+    const nights = Math.max(1, +document.getElementById('nights').value || 0);
+    const adults = Math.max(1, +document.getElementById('adults').value || 1);
+    const children = Math.max(0, +document.getElementById('children').value || 0);
+    const hotel = document.getElementById('hotel').value;
+    const board = document.getElementById('board').value;
+    const transfer = document.getElementById('transfer').checked ? 25 : 0; // на человека
+    const insurance = document.getElementById('insurance').checked ? 12 : 0; // на человека
+    const promo = (document.getElementById('promo').value || '').trim().toUpperCase();
+
+    const people = adults + children * 0.7; // дети со скидкой 30%
+    let price = basePerNight[dest] * nights * people;
+    price *= hotelFactor[hotel] * boardFactor[board];
+    price += (transfer + insurance) * (adults + children);
+
+    let discount = 0;
+    if(promo === 'SUMMER5') discount = 0.05;
+    if(promo === 'VIP10') discount = 0.10;
+    price = Math.max(0, price * (1 - discount));
+
+    const taxes = Math.max(20, price * 0.02); // сборы/таксы ориентировочно
+    const total = Math.round(price + taxes);
+
+    document.getElementById('price').textContent = formatEUR(total);
+    let note = `Включены ориентировочные таксы ${formatEUR(taxes)}.`;
+    if(discount>0) note += ` Применена скидка ${(discount*100).toFixed(0)}%.`;
+    document.getElementById('priceNote').textContent = note;
+  }
+
+  document.getElementById('calcBtn').addEventListener('click', calcPrice);
+  ['destination','nights','adults','children','hotel','board','transfer','insurance','promo']
+    .forEach(id => document.getElementById(id).addEventListener('change', calcPrice));
+  window.addEventListener('load', calcPrice);
+
+  function scrollToRequest(){
+    document.querySelector('#request').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  // Fake send (demo)
+  document.getElementById('sendBtn').addEventListener('click', () => {
+    const name = document.getElementById('name').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    if(!name || !phone){
+      document.getElementById('sendStatus').textContent = 'Пожалуйста, укажите имя и телефон.';
+      return;
+    }
+    document.getElementById('sendStatus').textContent = 'Заявка отправлена! Мы свяжемся с вами в ближайшее время.';
+  });
+</script>
+</body>
+</html>
